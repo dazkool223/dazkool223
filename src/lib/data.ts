@@ -12,7 +12,7 @@ export const profile = {
   // TODO(neeraj): swap in your real links + email
   email: "nvkulkarni.1108@gmail.com",
   github: "https://github.com/dazkool223",
-  linkedin: "https://www.linkedin.com/in/neeraj-kulkarni-223",
+  linkedin: "https://www.linkedin.com/in/neeraj-kulkarni223",
   substack: "https://dazkool.substack.com/",
   resume: "/resume.pdf",
 };
