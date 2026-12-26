@@ -236,10 +236,10 @@ export default function Console({ articles }: { articles: ArticleMeta[] }) {
             out("  projects        current experiments"),
             out("  worklog         where i've worked"),
             out("  treks           the trail log"),
-            out("  articles        journal entries"),
-            out("  resume          download the python fullstack resume"),
+            out("  articles        blog posts"),
+            out("  resume          download the java fullstack resume"),
             out("  email           open a mail draft"),
-            out("  socials         github / linkedin"),
+            out("  socials         github / linkedin / substack"),
             out("  violin          play me something"),
             out("  grid            toggle the layout grid"),
             out("  clear           wipe the scrollback"),
@@ -378,7 +378,7 @@ export default function Console({ articles }: { articles: ArticleMeta[] }) {
         case "blog":
           if (articles.length === 0) {
             print(
-              out("the journal is empty. suspiciously well-rested."),
+              out("the blog is empty. suspiciously well-rested."),
               out("")
             );
             return;
@@ -387,7 +387,7 @@ export default function Console({ articles }: { articles: ArticleMeta[] }) {
             ...articles.map((a) =>
               out(`  ${a.date}  ${a.title}  -> /journal/${a.slug}`)
             ),
-            accent("  (or run: open studio - the journal lives there)"),
+            accent("  (or run: open blog)"),
             out("")
           );
           return;
@@ -396,10 +396,10 @@ export default function Console({ articles }: { articles: ArticleMeta[] }) {
         case "cv": {
           const a = document.createElement("a");
           a.href = profile.resume;
-          a.download = "neeraj-kulkarni-python-fullstack.pdf";
+          a.download = "neeraj-kulkarni-java-fullstack.pdf";
           a.click();
           print(
-            accent("downloading resume.pdf (python fullstack edition)..."),
+            accent("downloading resume.pdf (java fullstack edition)..."),
             out("the site is the longer version."),
             out("")
           );
@@ -417,6 +417,7 @@ export default function Console({ articles }: { articles: ArticleMeta[] }) {
           print(
             out(`  github    ${profile.github}`),
             out(`  linkedin  ${profile.linkedin}`),
+            out(`  substack  ${profile.substack}`),
             out("")
           );
           return;

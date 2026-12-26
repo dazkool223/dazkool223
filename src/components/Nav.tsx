@@ -84,7 +84,7 @@ export default function Nav() {
           </button>
           <a
             href={profile.resume}
-            download="neeraj-kulkarni-python-fullstack.pdf"
+            download="neeraj-kulkarni-java-fullstack.pdf"
             data-cursor
             className="label-mono border border-accent bg-accent px-3 py-2 !text-bg transition-opacity hover:opacity-85"
           >

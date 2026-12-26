@@ -1,8 +1,37 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { marked } from "marked";
+import { Marked } from "marked";
 import { getArticle, getArticles, formatDate } from "@/lib/articles";
 import { profile } from "@/lib/data";
+
+/** An image alone in a paragraph becomes a figure, captioned by its title. */
+const marked = new Marked({
+  renderer: {
+    paragraph({ tokens }) {
+      const [only] = tokens;
+      if (tokens.length !== 1 || only.type !== "image") return false;
+      const image = this.parser.parseInline([{ ...only, title: null }]);
+      const caption = only.title
+        ? `<figcaption>${this.parser.parseInline([
+            { type: "text", raw: only.title, text: only.title },
+          ])}</figcaption>`
+        : "";
+      return `<figure>${image}${caption}</figure>\n`;
+    },
+    table(token) {
+      const cells = (row: typeof token.header, tag: "th" | "td") =>
+        `<tr>${row
+          .map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`)
+          .join("")}</tr>`;
+      return `<div class="table-scroll"><table><thead>${cells(
+        token.header,
+        "th"
+      )}</thead><tbody>${token.rows
+        .map((r) => cells(r, "td"))
+        .join("")}</tbody></table></div>\n`;
+    },
+  },
+});
 
 export const dynamicParams = false;
 
@@ -18,7 +47,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticle(slug);
   return {
-    title: article ? `${article.title} - ${profile.name}` : "Journal",
+    title: article ? `${article.title} - ${profile.name}` : "Blog",
     description: article?.summary,
   };
 }
@@ -37,7 +66,7 @@ export default async function ArticlePage({
   return (
     <article className="mx-auto max-w-3xl px-6 py-24 md:py-32">
       <Link
-        href="/#journal"
+        href="/#blog"
         className="label-mono transition-colors hover:text-accent"
       >
         ← back to the workshop
@@ -46,7 +75,7 @@ export default async function ArticlePage({
       <header className="mb-12 mt-12">
         <p className="label-mono mb-5">
           <span className="text-accent">{formatDate(article.date)}</span> ·{" "}
-          {article.readingMinutes} min read · journal
+          {article.readingMinutes} min read · blog
         </p>
         <h1 className="font-display text-4xl font-medium leading-tight tracking-tight md:text-5xl">
           {article.title}
@@ -62,10 +91,10 @@ export default async function ArticlePage({
           - {profile.name}, from the workshop
         </p>
         <Link
-          href="/#journal"
+          href="/#blog"
           className="label-mono mt-4 inline-block transition-colors hover:text-accent"
         >
-          ← more entries in the journal
+          ← more posts on the blog
         </Link>
       </footer>
     </article>

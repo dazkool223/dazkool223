@@ -11,7 +11,7 @@ export default function Footer() {
     <footer id="contact" className="relative">
       <div className="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
         <SectionHeading
-          index="05"
+          index="06"
           title="say hello"
           note="the inbox is always full /s"
         />
@@ -38,7 +38,7 @@ export default function Footer() {
               <Magnetic className="inline-block">
                 <a
                   href={profile.resume}
-                  download="neeraj-kulkarni-python-fullstack.pdf"
+                  download="neeraj-kulkarni-java-fullstack.pdf"
                   data-cursor
                   className="inline-flex items-center gap-4 border border-line px-8 py-5 font-mono text-sm tracking-wider text-muted transition-colors duration-300 hover:border-accent hover:text-ink"
                 >
@@ -74,6 +74,16 @@ export default function Footer() {
                   className="text-muted transition-colors hover:text-accent"
                 >
                   linkedin ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  href={profile.substack}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted transition-colors hover:text-accent"
+                >
+                  substack ↗
                 </a>
               </li>
             </ul>

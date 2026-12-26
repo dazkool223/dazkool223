@@ -1,6 +1,7 @@
 ---
 title: Teaching my notes to talk back
 date: 2026-05-18
+listed: false
 summary: What I learned building a local-first RAG over five years of markdown - and why vector similarity kept lying to me.
 ---
 

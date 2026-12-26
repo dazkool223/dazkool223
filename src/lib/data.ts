@@ -13,6 +13,7 @@ export const profile = {
   email: "nvkulkarni.1108@gmail.com",
   github: "https://github.com/dazkool223",
   linkedin: "https://www.linkedin.com/in/neeraj-kulkarni-223",
+  substack: "https://dazkool.substack.com/",
   resume: "/resume.pdf",
 };
 
@@ -21,10 +22,11 @@ export const nav = [
   { index: "02", label: "worklog", href: "#worklog" },
   { index: "03", label: "experiments", href: "#experiments" },
   { index: "04", label: "studio", href: "#studio" },
-  { index: "05", label: "contact", href: "#contact" },
+  { index: "05", label: "blog", href: "#blog" },
+  { index: "06", label: "contact", href: "#contact" },
 ];
 
-export const sectionTotal = "05";
+export const sectionTotal = "06";
 
 export const readme = {
   paragraphs: [
@@ -135,27 +137,28 @@ export const experiments: Experiment[] = [
   //   year: "2024 -",
   //   stack: ["Kubernetes", "Helm", "Consul", "Vault"],
   // },
+  // newest first
   {
     fig: "fig. 01",
-    name: "jigsaw",
-    tagline: "A puzzle app that pieces itself together, mostly.",
+    name: "patchme",
+    tagline: "105 vulnerabilities. Which ones matter?",
     description:
-      "A multiplayer jigsaw puzzle built on WebRTC, because solving one alone apparently wasn't chaotic enough. Teamwork, questionable piece placement, and mild frustration - all in real time.",
-    status: "it works on your machine too",
+      "Reads a built Spring Boot app without running it, and works out which vulnerable dependencies to fix first, whether a web request can reach the bad code, and what the upgrade will break. When it can't tell, it says so.",
+    status: "honest about its unknowns",
     year: "2026",
-    stack: ["Vite", "WebRTC", "Supabase", "Vercel"],
-    url: "https://jigsaw.neerajkulkarni.in",
+    stack: ["Java", "SootUp", "OSV", "Maven"],
+    url: "https://github.com/dazkool223/patchme",
   },
   {
     fig: "fig. 02",
-    name: "harmonium",
-    tagline: "A harmonium you play with your keyboard.",
+    name: "doodly",
+    tagline: "One sheet of paper, up to five friends.",
     description:
-      "A sampled harmonium in the browser, played with your computer keyboard. Bellows pressure, reed stops, a Sa-Pa drone and thaat-aware scale lock - because the violin shouldn't have all the fun, and my laptop was feeling left out.",
-    status: "wheeze included",
+      "A shared drawing app where you watch each other's lines grow in real time, pauses and all. An Android widget puts the latest picture on your home screen. Invite-only for now, while a few friends try to break it.",
+    status: "in testing with friends",
     year: "2026",
-    stack: ["Vite", "TypeScript", "Web Audio", "PWA"],
-    url: "https://harmonium.neerajkulkarni.in",
+    stack: ["TypeScript", "Expo", "Supabase", "Postgres"],
+    url: "https://draw.neerajkulkarni.in/",
   },
   {
     fig: "fig. 03",
@@ -167,6 +170,28 @@ export const experiments: Experiment[] = [
     year: "2026",
     stack: ["Vite", "TypeScript", "PWA"],
     url: "https://utility.neerajkulkarni.in",
+  },
+  {
+    fig: "fig. 04",
+    name: "harmonium",
+    tagline: "A harmonium you play with your keyboard.",
+    description:
+      "A sampled harmonium in the browser, played with your computer keyboard. Bellows pressure, reed stops, a Sa-Pa drone and thaat-aware scale lock - because the violin shouldn't have all the fun, and my laptop was feeling left out.",
+    status: "wheeze included",
+    year: "2026",
+    stack: ["Vite", "TypeScript", "Web Audio", "PWA"],
+    url: "https://harmonium.neerajkulkarni.in",
+  },
+  {
+    fig: "fig. 05",
+    name: "jigsaw",
+    tagline: "A puzzle app that pieces itself together, mostly.",
+    description:
+      "A multiplayer jigsaw puzzle built on WebRTC, because solving one alone apparently wasn't chaotic enough. Teamwork, questionable piece placement, and mild frustration - all in real time.",
+    status: "it works on your machine too",
+    year: "2026",
+    stack: ["Vite", "WebRTC", "Supabase", "Vercel"],
+    url: "https://jigsaw.neerajkulkarni.in",
   },
 ];
 

@@ -54,7 +54,7 @@ export default function SectionHeading({
       </div>
       <div className="rule mb-6" />
       <h2
-        className="font-display text-[clamp(2.6rem,7vw,5.5rem)] font-medium leading-[0.95] tracking-tight opacity-0"
+        className="font-display text-[clamp(2.6rem,7vw,5.5rem)] -mb-[0.18em] pb-[0.18em] font-medium leading-[0.95] tracking-tight opacity-0"
         style={{ overflow: "hidden" }}
       >
         {title}

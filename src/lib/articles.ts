@@ -6,6 +6,7 @@ export type Article = {
   title: string;
   date: string; // ISO yyyy-mm-dd
   summary: string;
+  listed: boolean; // `listed: false` keeps it out of the blog section
   body: string; // raw markdown
   readingMinutes: number;
 };
@@ -40,6 +41,7 @@ export function getArticles(): Article[] {
         title: meta.title ?? file,
         date: meta.date ?? "1970-01-01",
         summary: meta.summary ?? "",
+        listed: meta.listed !== "false",
         body,
         readingMinutes: Math.max(1, Math.round(body.split(/\s+/).length / 200)),
       };

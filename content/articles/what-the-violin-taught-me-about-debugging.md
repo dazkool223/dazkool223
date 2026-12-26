@@ -1,6 +1,7 @@
 ---
 title: What the violin taught me about debugging
 date: 2026-03-02
+listed: false
 summary: Slow it down, isolate the bar, listen before you fix. Practice rooms and production incidents have more in common than they should.
 ---
 
