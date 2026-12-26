@@ -154,6 +154,20 @@ body {
   right: -5px;
 }
 
+/* holds a project in place while its drawing finishes (see FigurePanel) */
+@media (min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  /* real content, not padding: sticky never leaves the content box */
+  .figure-track::after {
+    content: "";
+    display: block;
+    height: 60vh;
+  }
+  .figure-track > :first-child {
+    position: sticky;
+    top: max(64px, calc(50vh - 260px)); /* roughly centred, always below the nav */
+  }
+}
+
 /* ------ article body (journal entries) ------ */
 .prose {
   color: rgba(233, 228, 216, 0.88);

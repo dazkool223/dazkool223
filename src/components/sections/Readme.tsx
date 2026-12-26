@@ -1,8 +1,29 @@
 "use client";
 
+import { Fragment } from "react";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
+import PenMark from "@/components/PenMark";
+import Topple from "@/components/Topple";
 import { readme } from "@/lib/data";
+
+/** Gives the phrases listed in `readme.marks` their special treatment. */
+function marked(text: string): React.ReactNode {
+  const mark = readme.marks.find((m) => text.includes(m.phrase));
+  if (!mark) return text;
+  const at = text.indexOf(mark.phrase);
+  return (
+    <Fragment>
+      {marked(text.slice(0, at))}
+      {mark.kind === "topple" ? (
+        <Topple>{mark.phrase}</Topple>
+      ) : (
+        <PenMark kind={mark.kind}>{mark.phrase}</PenMark>
+      )}
+      {marked(text.slice(at + mark.phrase.length))}
+    </Fragment>
+  );
+}
 
 export default function Readme() {
   return (
@@ -21,7 +42,7 @@ export default function Readme() {
           {readme.paragraphs.map((p, i) => (
             <Reveal key={i} delay={i * 0.08}>
               <p className="mb-8 text-lg leading-relaxed text-ink/90 md:text-xl">
-                {p}
+                {marked(p)}
               </p>
             </Reveal>
           ))}

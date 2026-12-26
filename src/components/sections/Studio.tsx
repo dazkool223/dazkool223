@@ -4,6 +4,7 @@
 
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
+import TrailRidge from "@/components/TrailRidge";
 import ViolinScene from "@/components/three/ViolinScene";
 import { studio } from "@/lib/data";
 
@@ -95,29 +96,7 @@ export default function Studio() {
         <Reveal>
           <p className="label-mono mb-8 text-accent">exhibit b - trail log</p>
         </Reveal>
-        <div>
-          {studio.treks.map((trek, i) => (
-            <Reveal key={trek.name} delay={i * 0.05}>
-              <div className="grid gap-2 border-t border-line py-7 md:grid-cols-12 md:gap-8">
-                <div className="md:col-span-4">
-                  <h3 className="font-display text-2xl font-medium">
-                    {trek.name}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs text-muted">
-                    {trek.region}
-                  </p>
-                </div>
-                <p className="font-mono text-sm text-accent md:col-span-2">
-                  ▲ {trek.elevation}
-                </p>
-                <p className="text-sm leading-relaxed text-muted md:col-span-6 md:text-base">
-                  {trek.note}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-          <div className="rule" />
-        </div>
+        <TrailRidge />
       </div>
 
       <Reveal>

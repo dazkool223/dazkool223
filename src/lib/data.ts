@@ -2,6 +2,8 @@
  * Every word on the site lives here. Edit this file, not the components.
  */
 
+import type { PenMarkKind } from "@/components/PenMark";
+
 export const profile = {
   name: "Neeraj Kulkarni",
   initials: "NK",
@@ -36,6 +38,14 @@ export const readme = {
     "There's also a violin that gets played most evenings, a sketchbook, and a pair of boots with Himalayan mud still on them. I don't think of these as separate from engineering.",
     "Not everything here is polished - that's intentional. The interesting part of engineering is the bit before you know the answer.",
   ],
+  // phrases marked by hand; "topple" makes a word fall over instead.
+  // Keep them short: they never wrap
+  marks: [
+    { phrase: "failed", kind: "topple" },
+    { phrase: "a lot of optimism", kind: "circle" },
+    { phrase: "Things you actually run", kind: "underline" },
+    { phrase: "Himalayan mud still on them", kind: "highlight" },
+  ] satisfies { phrase: string; kind: PenMarkKind | "topple" }[],
   stats: [
     { value: "2 yrs", label: "shipping to prod" },
     { value: "2", label: "Himalayan treks" },
@@ -57,6 +67,8 @@ export type WorklogEntry = {
   role: string;
   org: string;
   notes: string[];
+  /** numbers from the notes, pulled out large */
+  highlights?: { value: string; label: string }[];
   stack?: string[];
 };
 
@@ -72,6 +84,12 @@ export const worklog: WorklogEntry[] = [
       "Designed and built a configuration-driven React micro-frontend supporting 60+ integration-specific workflows with runtime reconfigurability, reducing code complexity by ~90%.",
       "Contributed to FedRAMP High compliance hardening across 6 microservices implementing FIPS-compliant encryption, audit logging, and secret rotation via HashiCorp Vault.",
       "Prototyped a zero-trust data ingestion SDK that isolates partner data streams at the network boundary, ensuring secure third-party integrations.",
+    ],
+    highlights: [
+      { value: "100+", label: "manual hours saved per cycle" },
+      { value: "85%", label: "better mapping consistency" },
+      { value: "60+", label: "integration workflows" },
+      { value: "~90%", label: "less code complexity" },
     ],
     stack: ["Spring Boot", "React", "Kafka", "Redis", "LangChain"],
   },
@@ -419,7 +437,7 @@ export const studio = {
   violin: {
     title: "the violin",
     paragraphs: [
-      "Just muscle memory and a bow that tells me immediately when I've play a bad note. Thousands of mistakes later, it almost sounds intentional.",
+      "Just muscle memory and a bow that tells me immediately when I play a bad note. Thousands of mistakes later, it almost sounds intentional.",
       "Practice taught me more about chasing perfection than any other book: listen to the piece and isolate the broken verse. Then play it at tempo and watch it break differently. YOU JUST CAN'T HAVE IT ALL!",
     ],
     hint: "drag to rotate",
@@ -442,29 +460,34 @@ export const studio = {
       note: "graphite · HB",
     },
   ],
+  // `feet` sets how tall each peak is drawn; `elevation` is the label
   treks: [
     {
       name: "Kuari Pass",
       region: "Garhwal Himalaya",
       elevation: "12,500 ft",
+      feet: 12500,
       note: "Two valleys, two climates, one very wet tent.",
     },
     {
       name: "Chandrashila",
       region: "Garhwal Himalaya",
       elevation: "12,500 ft",
+      feet: 12500,
       note: "Summit at sunrise. Understood immediately why people keep going back.",
     },
     {
       name: "Forts in Sahyadri",
       region: "Maharashtra",
       elevation: "~4,500 ft",
+      feet: 4500,
       note: "Home turf. No signal, plenty of rain - the rain is a feature.",
     },
     {
       name: "Bed to Chair",
       region: "Home",
       elevation: "~3 ft",
+      feet: 3,
       note: "Training for Everest by repeatedly summiting my chair.",
     },
   ],

@@ -1,10 +1,10 @@
 "use client";
 
-import type { ElementType } from "react";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import ToolbenchPanel from "@/components/ToolbenchPanel";
 import FieldNotesStrip from "@/components/FieldNotesStrip";
+import { figures } from "@/components/figures";
 import { experiments } from "@/lib/data";
 
 /**
@@ -26,41 +26,47 @@ export default function Experiments() {
       {/* ---- the projects ---- */}
       <div>
         {experiments.map((exp, i) => {
-          const Card: ElementType = exp.url ? "a" : "article";
-          const linkProps = exp.url
-            ? { href: exp.url, target: "_blank", rel: "noopener noreferrer" }
-            : {};
+          const Figure = figures[exp.name];
+          const link = { href: exp.url, target: "_blank", rel: "noopener noreferrer" };
           return (
-            <Reveal key={exp.name} delay={i * 0.04}>
-              <Card
-                data-cursor
-                {...linkProps}
-                className="group grid gap-4 border-t border-line py-12 transition-colors duration-500 hover:bg-accent-dim/40 md:grid-cols-12 md:gap-8"
-              >
-                <div className="flex items-start justify-between md:col-span-2 md:block">
-                  <p className="font-mono text-xs text-accent">{exp.fig}</p>
-                  <p className="font-mono text-xs text-faint md:mt-2">
-                    {exp.year}
-                  </p>
-                </div>
+            <Reveal key={exp.name}>
+              <article className={`border-t border-line ${Figure ? "figure-track" : ""}`}>
+                <div className="grid items-center gap-8 py-14 md:grid-cols-12 md:gap-12 md:py-20">
+                {Figure && (
+                  <div
+                    className={`md:col-span-7 ${i % 2 ? "md:order-last" : ""}`}
+                  >
+                    <Figure />
+                  </div>
+                )}
 
-                <div className="md:col-span-6">
-                  <h3 className="font-display text-3xl font-medium tracking-tight transition-transform duration-500 group-hover:translate-x-3 md:text-5xl">
-                    {exp.name}
-                    <span className="text-accent">/</span>
+                <div className={Figure ? "md:col-span-5" : "md:col-span-12"}>
+                  <p className="flex justify-between font-mono text-xs">
+                    <span className="text-accent">{exp.fig}</span>
+                    <span className="text-muted">{exp.year}</span>
+                  </p>
+                  <h3 className="mt-5 font-display text-4xl font-medium tracking-tight lg:text-5xl">
+                    {exp.url ? (
+                      <a {...link} className="transition-colors hover:text-accent">
+                        {exp.name}
+                        <span className="text-accent">/</span>
+                      </a>
+                    ) : (
+                      <>
+                        {exp.name}
+                        <span className="text-accent">/</span>
+                      </>
+                    )}
                   </h3>
                   <p className="annotation mt-3">{exp.tagline}</p>
-                </div>
-
-                <div className="md:col-span-4">
-                  <p className="text-sm leading-relaxed text-muted md:text-base">
+                  <p className="mt-6 text-sm leading-relaxed text-muted md:text-base">
                     {exp.description}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {exp.stack.map((s) => (
                       <span
                         key={s}
-                        className="border border-line px-2.5 py-1 font-mono text-[11px] text-muted transition-colors group-hover:border-accent/40"
+                        className="border border-line px-2.5 py-1 font-mono text-[11px] text-muted"
                       >
                         {s}
                       </span>
@@ -70,12 +76,17 @@ export default function Experiments() {
                     status: <span className="text-accent">{exp.status}</span>
                   </p>
                   {exp.url && (
-                    <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <a
+                      {...link}
+                      aria-label={`visit ${exp.name}`}
+                      className="mt-5 inline-block py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
+                    >
                       visit ↗
-                    </p>
+                    </a>
                   )}
                 </div>
-              </Card>
+                </div>
+              </article>
             </Reveal>
           );
         })}

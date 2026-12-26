@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import HotTake from "@/components/HotTakes";
 import { fieldNotes } from "@/lib/data";
 
 /**
@@ -31,8 +32,9 @@ export default function FieldNotesStrip() {
             ease: "none",
             scrollTrigger: {
               trigger: wrap,
-              start: "top top",
-              end: () => "+=" + distance(),
+              start: "center center",
+              // the shelf moves faster than the page, to keep the detour short
+              end: () => "+=" + distance() * 0.7,
               scrub: 1,
               pin: true,
               invalidateOnRefresh: true,
@@ -50,9 +52,9 @@ export default function FieldNotesStrip() {
     <div className="mx-[calc(50%-50vw)] overflow-hidden">
       <div
         ref={wrapRef}
-        className="flex flex-col justify-center py-10 md:min-h-svh md:py-0"
+        className="py-10 md:py-14"
       >
-        <div className="mx-auto mb-10 w-full max-w-7xl px-6 md:px-10">
+        <div className="mx-auto mb-8 w-full max-w-7xl px-6 md:px-10">
           <div className="flex items-baseline justify-between gap-6">
             <p className="label-mono text-accent">bench 03 - Hot Takes</p>
             <span className="annotation hidden md:inline">
@@ -64,31 +66,14 @@ export default function FieldNotesStrip() {
 
         <div
           ref={trackRef}
-          className="no-scrollbar flex w-full snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-2 md:w-max md:snap-none md:overflow-visible md:px-10 md:pb-0"
+          className="no-scrollbar flex w-full snap-x snap-mandatory gap-5 overflow-x-auto px-6 py-4 md:w-max md:snap-none md:overflow-visible md:px-10 md:py-0 md:motion-reduce:w-full md:motion-reduce:overflow-x-auto md:motion-reduce:py-4"
         >
-          {fieldNotes.map((note, i) => (
-            <article
-              key={note.id}
-              className="note-card flex w-[280px] shrink-0 snap-start flex-col justify-between p-6 md:w-[340px] md:p-8"
-              style={{ transform: `rotate(${i % 2 === 0 ? -0.8 : 0.9}deg)` }}
-            >
-              <div>
-                <div className="mb-6 flex items-baseline justify-between">
-                  <span className="font-mono text-xs text-accent">
-                    № {note.id}
-                  </span>
-                  <span className="label-mono">{note.topic}</span>
-                </div>
-                <p className="font-display text-xl leading-snug text-ink md:text-2xl">
-                  {note.body}
-                </p>
-              </div>
-              <div className="mt-10 rule" />
-            </article>
+          {fieldNotes.map((note) => (
+            <HotTake key={note.id} note={note} />
           ))}
 
           {/* end card */}
-          <article className="note-card flex w-[280px] shrink-0 snap-start items-center justify-center p-8 md:w-[340px]">
+          <article className="flex h-[300px] w-[200px] shrink-0 snap-start items-center justify-center p-4">
             <p className="annotation text-center">
               more notes growing.
               <br />
